@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#f2f4f6" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ===== 상단 네비 ===== -->
+    <nav class="top-nav">
+      <div class="nav-logo" id="logo-home">
+        <div class="logo-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="white" stroke="white" stroke-width="2"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="logo-text">Home<span class="logo-sub">Sub</span></span>
+      </div>
+      <div>
+        <button class="nav-cart-btn" id="nav-cart-btn" aria-label="구독함">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-text">구독함</span>
+          <span class="cart-badge hidden" id="cart-badge">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===== 메인 ===== -->
+    <main>
+
+      <!-- ── 홈 ── -->
+      <section class="page active" id="page-home">
+        <div class="home-wrap">
+
+          <!-- 새로운 홈 히어로 (Welcome Section) -->
+          <div class="home-hero">
+            <h1 class="hero-title">소유보다 더 나은<br>가전 구독 생활</h1>
+            <p class="hero-subtitle">가장 합리적인 방법으로<br>최신 가전을 내 집으로</p>
+            <div class="hero-search">
+              <span class="search-icon">🔍</span>
+              <input type="text" placeholder="어떤 가전이 필요하신가요?" readonly>
+            </div>
+          </div>
+
+          <!-- 토스식 퀵액션 -->
+          <div class="quick-actions">
+            <button class="quick-btn" id="qa-all">
+              <div class="quick-icon qi-blue">📦</div>전체 보기
+            </button>
+            <button class="quick-btn" id="qa-sell">
+              <div class="quick-icon qi-gold"></div>판매 신청
+            </button>
+            <button class="quick-btn" id="qa-my">
+              <div class="quick-icon qi-green">✅</div>내 구독
+            </button>
+            <button class="quick-btn" id="qa-billing">
+              <div class="quick-icon qi-teal">💳</div>청구 내역
+            </button>
+          </div>
+
+          <!-- [신규] 사용자 맞춤 추천 서비스 -->
+          <div id="recommend-sect" class="recommend-sect">
+            <div class="sect-head">
+              <h2 id="recommend-title">사용자님을 위한 <em>맞춤 추천</em></h2>
+            </div>
+            <div class="scroll-row" id="recommend-row"></div>
+          </div>
+
+          <!-- 이번주 인기 (가로 스크롤) -->
+          <div class="sect-head">
+            <h2>이번 주 <em>인기 구독</em></h2>
+            <button class="more-btn" id="home-more-btn">전체 보기</button>
+          </div>
+          <div class="scroll-row" id="featured-row"></div>
+
+          <!-- 카테고리 탐색 -->
+          <div class="sect-head" style="margin-top:24px">
+            <h2>카테고리 <em>탐색</em></h2>
+          </div>
+          <div class="cat-scroll" id="home-cat-row"></div>
+
+        </div>
+      </section>
+
+      <!-- ── 카탈로그 ── -->
+      <section class="page" id="page-catalog">
+        <div class="catalog-wrap">
+          <div class="sect-head">
+            <h2>제품 <em>카탈로그</em></h2>
+          </div>
+          <div class="cat-scroll" id="catalog-cat-row"></div>
+          <div class="grid-2" id="catalog-grid"></div>
+        </div>
+      </section>
+
+      <!-- ── 상세 ── -->
+      <section class="page" id="page-detail">
+        <div class="detail-page">
+
+          <button class="detail-back" id="detail-back-btn">← 뒤로</button>
+
+          <div class="detail-hero" id="detail-hero">
+            <!-- 자바스크립트에서 이미지 삽입 -->
+          </div>
+
+          <div class="detail-info-wrap">
+            <div class="detail-brand-name" id="detail-brand"></div>
+            <div class="detail-prod-name" id="detail-name"></div>
+            <div class="detail-stars-row">
+              <span class="detail-stars" id="detail-stars"></span>
+              <span class="detail-rating-txt" id="detail-rating-txt"></span>
+            </div>
+
+            <!-- 쏘카식 특징 아이콘 하이라이트 -->
+            <div class="detail-features" id="detail-features"></div>
+
+            <div class="detail-desc" id="detail-desc"></div>
+
+            <!-- 구독 플랜 (쏘카식 라디오) -->
+            <div class="plan-sect-title">구독 플랜 선택</div>
+            <div class="plan-list" id="plan-list"></div>
+
+            <!-- 스펙 -->
+            <div class="sect-title" style="margin-top:20px">제품 스펙</div>
+            <div class="spec-grid" id="spec-grid"></div>
+          </div>
+
+          <!-- 쏘카/토스식 하단 고정 CTA -->
+          <div class="detail-cta-price" id="detail-cta-price">
+            <span class="cta-label">선택 플랜</span>
+            <span class="cta-amount" id="cta-amount">월 0원</span>
+          </div>
+          <div class="bottom-cta">
+            <button class="btn-primary" id="detail-add-btn">🛒 장바구니에 담기</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── 장바구니 ── -->
+      <section class="page" id="page-cart">
+        <div class="cart-wrap">
+          <div class="cart-head">🛒 장바구니</div>
+          <div id="cart-content"></div>
+        </div>
+      </section>
+
+      <!-- ── 마이페이지 ── -->
+      <section class="page" id="page-my">
+        <div class="my-wrap">
+
+          <!-- 프로필 -->
+          <div class="my-profile">
+            <div class="my-avatar">K</div>
+            <div>
+              <div class="my-name">김홈섭 님</div>
+              <div class="my-email">khomesub@email.com</div>
+              <div class="my-member-badge">⭐ 프리미엄 회원</div>
+            </div>
+          </div>
+
+          <!-- 고도화된 마이페이지 구독 요약 (홈에서 이동됨) -->
+          <div class="summary-card" id="my-summary-card">
+            <div class="summary-top">
+              <div class="summary-label">이번 달 구독료</div>
+              <div class="summary-badge" id="summary-badge">구독 0개</div>
+            </div>
+            <div class="summary-amount" id="summary-amount">0원</div>
+            <div class="summary-sub" id="summary-sub">구독 중인 가전이 없어요</div>
+            <div class="summary-chips" id="summary-chips"></div>
+          </div>
+
+          <div class="my-spending-card"
+            style="margin-top: -8px; border-top-left-radius: 0; border-top-right-radius: 0;">
+            <div class="spending-label">월별 지출 추이</div>
+            <div class="spending-bars" id="spending-bars"></div>
+            <div class="spending-months" id="spending-months"></div>
+          </div>
+
+          <!-- 통계 -->
+          <div class="my-stats" id="my-stats"></div>
+
+          <!-- 활성 구독 -->
+          <div class="sect-title">활성 구독</div>
+          <div class="sub-list" id="sub-list"></div>
+
+          <!-- [신규] 중고 매입 신청 내역 -->
+          <div class="sect-title" style="margin-top:20px">중고 판매 신청 내역</div>
+          <div class="sell-list" id="sell-list"
+            style="display:flex; flex-direction:column; gap:10px; margin-bottom:24px;"></div>
+
+          <!-- 청구 타임라인 -->
+          <div class="sect-title" style="margin-top:20px">청구 내역</div>
+          <div class="billing-timeline" id="billing-timeline"></div>
+        </div>
+      </section>
+
+      <!-- ── [신규] 중고 판매 위자드 ── -->
+      <section class="page" id="page-sell">
+        <div class="sell-wizard">
+          <div class="wizard-header">
+            <button class="wizard-back" id="sell-back-btn">✕</button>
+            <div class="wizard-progress">
+              <div class="progress-bar" id="sell-progress"></div>
+            </div>
+          </div>
+
+          <div class="wizard-body">
+            <div class="step-container" id="sell-step-container">
+              <!-- 자바스크립트에서 단계별 렌더링 -->
+            </div>
+          </div>
+
+          <div class="wizard-footer" id="sell-footer">
+            <button class="btn-primary" id="sell-next-btn" disabled>다음</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== 하단 탭바 ===== -->
+    <nav class="bottom-nav">
+      <button id="tab-home" class="active" aria-label="홈">
+        <span class="tab-icon">🏠</span>홈
+      </button>
+      <button id="tab-catalog" aria-label="카탈로그">
+        <span class="tab-icon">📦</span>탐색
+      </button>
+      <button id="tab-cart" aria-label="장바구니">
+        <span class="tab-icon">🛒</span>장바구니
+      </button>
+      <button id="tab-my" aria-label="마이페이지">
+        <span class="tab-icon">👤</span>내 정보
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ===== 결제 모달 ===== -->
+  <div class="modal-overlay" id="payment-modal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===== 토스트 ===== -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
